@@ -1,14 +1,18 @@
 # TypeScript Hands-On
 
-Runnable, topic-by-topic TypeScript examples — a fresh, independent companion repo (not merged into any existing TypeScript repo).
+Hands-on TypeScript exercises for learning how the type system describes everyday JavaScript. Start with [basic types](topics/01-basic-types.ts), then move on to interfaces, narrowing, and generics.
 
-## Running
+## Quick start
 
-```bash
-npm install
-npm run run topics/06-classes.ts   # runs any file via tsx
-npm run typecheck                   # type-check everything with tsc --noEmit
+Use a current Node.js LTS release and npm. Install the exact packages from the committed lockfile:
+
+```sh
+npm ci
+npm run run topics/06-classes.ts
+npm run typecheck
 ```
+
+The classes example prints a shape area and an account balance. The runner executes a single example through `tsx`; it does not type-check the project. Run `npm run typecheck` separately to check all examples with [the project compiler settings](tsconfig.json). This repository does not have a runtime test suite.
 
 ## Topics
 
