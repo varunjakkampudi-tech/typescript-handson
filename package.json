@@ -5,7 +5,8 @@
   "description": "Runnable, topic-by-topic TypeScript hands-on examples.",
   "scripts": {
     "run": "tsx",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test"
   },
   "devDependencies": {
     "typescript": "^5.6.0",

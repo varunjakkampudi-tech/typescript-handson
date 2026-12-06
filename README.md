@@ -10,9 +10,10 @@ Use a current Node.js LTS release and npm. Install the exact packages from the c
 npm ci
 npm run run topics/06-classes.ts
 npm run typecheck
+npm test
 ```
 
-The classes example prints a shape area and an account balance. The runner executes a single example through `tsx`; it does not type-check the project. Run `npm run typecheck` separately to check all examples with [the project compiler settings](tsconfig.json). This repository does not have a runtime test suite.
+The classes example prints a shape area and an account balance. The runner executes a single example through `tsx`; it does not type-check the project. Run `npm run typecheck` separately to check all examples with [the project compiler settings](tsconfig.json). `npm test` runs every topic through the same runner and checks representative output so runtime regressions are caught too.
 
 ## Topics
 
