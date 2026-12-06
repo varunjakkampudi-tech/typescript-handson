@@ -1,0 +1,62 @@
+const { execFileSync } = require("node:child_process");
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const path = require("node:path");
+
+const root = path.resolve(__dirname, "..");
+
+function runExample(file) {
+  return execFileSync("npm", ["run", "run", "--", `topics/${file}`], {
+    cwd: root,
+    encoding: "utf8",
+  });
+}
+
+const examples = [
+  "01-basic-types.ts",
+  "02-interfaces.ts",
+  "03-type-aliases.ts",
+  "04-enums.ts",
+  "05-functions.ts",
+  "06-classes.ts",
+  "07-generics.ts",
+  "08-union-intersection.ts",
+  "09-type-narrowing.ts",
+  "10-utility-types.ts",
+  "11-mapped-conditional-types.ts",
+  "12-modules.ts",
+  "13-decorators.ts",
+  "14-type-guards-assertions.ts",
+  "15-declaration-files.ts",
+];
+
+test("every documented topic example runs through the npm runner", () => {
+  for (const example of examples) {
+    assert.doesNotThrow(() => runExample(example), `${example} should run`);
+  }
+});
+
+test("functions example demonstrates the documented results", () => {
+  const output = runExample("05-functions.ts");
+  assert.match(output, /5 Hello, Aria Dr\. Aria 10/);
+  assert.match(output, /hi 42/);
+});
+
+test("classes example calculates circle area and account balance", () => {
+  const output = runExample("06-classes.ts");
+  assert.match(output, /This shape has area 28\.27/);
+  assert.match(output, /balance: 100/);
+});
+
+test("generic and discriminated-union examples preserve their results", () => {
+  assert.match(runExample("07-generics.ts"), /Aria 25/);
+  assert.match(runExample("08-union-intersection.ts"), /circle area: 12\.57/);
+  assert.match(runExample("08-union-intersection.ts"), /square area: 16/);
+});
+
+test("module example resolves its runtime exports", () => {
+  const output = runExample("12-modules.ts");
+  assert.match(output, /default export \(class\): 5/);
+  assert.match(output, /named exports: 3\.14159 28\.27/);
+  assert.match(output, /using a type-only import: \{ id: 1, name: 'Aria' \}/);
+});
