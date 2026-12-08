@@ -6,7 +6,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 
 function runExample(file) {
-  return execFileSync("npm", ["run", "run", "--", `topics/${file}`], {
+  return execFileSync(process.execPath, [require.resolve("tsx/cli"), path.join("topics", file)], {
     cwd: root,
     encoding: "utf8",
   });
@@ -30,7 +30,7 @@ const examples = [
   "15-declaration-files.ts",
 ];
 
-test("every documented topic example runs through the npm runner", () => {
+test("every documented topic example runs through the tsx runner", () => {
   for (const example of examples) {
     assert.doesNotThrow(() => runExample(example), `${example} should run`);
   }
