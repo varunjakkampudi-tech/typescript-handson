@@ -13,7 +13,7 @@ npm run typecheck
 npm test
 ```
 
-The classes example prints a shape area and an account balance. The runner executes a single example through `tsx`; it does not type-check the project. Run `npm run typecheck` separately to check all examples with [the project compiler settings](tsconfig.json). `npm test` runs every topic through the same runner and checks representative output so runtime regressions are caught too.
+The classes example prints a shape area and an account balance. The runner executes a single example through `tsx`; it does not type-check the project. Run `npm run typecheck` separately to check all examples with [the project compiler settings](tsconfig.json). `npm test` runs every topic through the same runner and checks representative output so runtime regressions are caught too. CI verifies Node.js 22 and 24 on Windows and Linux.
 
 ## Topics
 
@@ -33,7 +33,7 @@ The classes example prints a shape area and an account balance. The runner execu
 | 12 | `modules.ts` + `modules-lib.ts` + `modules-types.ts` | import/export, `import type` |
 | 13 | `decorators.ts` | Class & method decorators |
 | 14 | `type-guards-assertions.ts` | Custom `is` guards vs `as`/`!` assertions |
-| 15 | `declaration-files.ts` + `.d.ts` | Typing untyped JS packages |
+| 15 | `declaration-files.ts` + `untyped-math-lib.d.ts` | Compile-time contract for a fictional untyped JS package (no runtime dependency) |
 
 Every file is its own ES module (`export {}` where needed) so identically-named
 examples across files (e.g. multiple `Shape`/`User` types) don't collide.
