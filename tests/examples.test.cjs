@@ -60,3 +60,9 @@ test("module example resolves its runtime exports", () => {
   assert.match(output, /named exports: 3\.14159 28\.27/);
   assert.match(output, /using a type-only import: \{ id: 1, name: 'Aria' \}/);
 });
+
+test("the declaration example runs without loading the fictional package", () => {
+  const output = runExample("15-declaration-files.ts");
+  assert.match(output, /15-untyped-math-lib\.d\.ts/);
+  assert.match(output, /no runtime code/);
+});
