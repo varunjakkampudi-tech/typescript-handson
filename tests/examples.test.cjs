@@ -67,6 +67,12 @@ test("generic and discriminated-union examples preserve their results", () => {
   assert.match(runExample("08-union-intersection.ts"), /square area: 16/);
 });
 
+test("the generic profile chooses the right-hand setting and ignores extra keys", () => {
+  const output = runExample("07-generics.ts");
+  assert.match(output, /^Aria 25$/m);
+  assert.match(output, /^overridden setting: COMPACT$/m);
+});
+
 test("module example resolves its runtime exports", () => {
   const output = runExample("12-modules.ts");
   assert.match(output, /default export \(class\): 5/);
