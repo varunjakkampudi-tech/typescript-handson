@@ -42,6 +42,19 @@ test("functions example demonstrates the documented results", () => {
   assert.match(output, /hi 42/);
 });
 
+test("the HTTP status example marks only the shown 2xx statuses successful", () => {
+  const output = runExample("04-enums.ts");
+  const statuses = output.split(/\r?\n/).filter((line) => line.startsWith("const enum: "));
+  assert.deepEqual(statuses, [
+    "const enum: 100 is successful: false",
+    "const enum: 200 is successful: true",
+    "const enum: 204 is successful: true",
+    "const enum: 301 is successful: false",
+    "const enum: 404 is successful: false",
+    "const enum: 500 is successful: false",
+  ]);
+});
+
 test("classes example calculates circle area and account balance", () => {
   const output = runExample("06-classes.ts");
   assert.match(output, /This shape has area 28\.27/);

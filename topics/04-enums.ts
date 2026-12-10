@@ -16,16 +16,27 @@ enum Direction {
 }
 console.log("string enum:", Direction.Up); // "UP" — no reverse mapping for string enums
 
-// `const enum` is fully inlined at compile time — zero runtime object, fastest option
+// This project's tsc configuration inlines const-enum members in emitted JS.
+// Other transpilers or preserveConstEnums can retain an enum object.
+// See https://www.typescriptlang.org/docs/handbook/enums.html#const-enums
 const enum HttpStatus {
+  Continue = 100,
   Ok = 200,
+  NoContent = 204,
+  MovedPermanently = 301,
   NotFound = 404,
   ServerError = 500,
 }
 function isSuccess(status: HttpStatus) {
-  return status < 400;
+  // RFC 9110 §15: only 2xx statuses are in the Successful class.
+  return status >= 200 && status < 300;
 }
-console.log("const enum inlined, no runtime object:", isSuccess(HttpStatus.Ok));
+console.log("const enum: 100 is successful:", isSuccess(HttpStatus.Continue));
+console.log("const enum: 200 is successful:", isSuccess(HttpStatus.Ok));
+console.log("const enum: 204 is successful:", isSuccess(HttpStatus.NoContent));
+console.log("const enum: 301 is successful:", isSuccess(HttpStatus.MovedPermanently));
+console.log("const enum: 404 is successful:", isSuccess(HttpStatus.NotFound));
+console.log("const enum: 500 is successful:", isSuccess(HttpStatus.ServerError));
 
 // Modern alternative many teams prefer: a union of string literals (see 03-type-aliases.ts)
 // — no runtime footprint at all, and works better with plain JS interop.
