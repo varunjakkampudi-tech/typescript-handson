@@ -66,3 +66,10 @@ test("the declaration example runs without loading the fictional package", () =>
   assert.match(output, /15-untyped-math-lib\.d\.ts/);
   assert.match(output, /no runtime code/);
 });
+
+test("the Fish predicate rejects a non-callable swim property", () => {
+  const output = runExample("14-type-guards-assertions.ts");
+  assert.match(output, /^swimming$/m);
+  assert.match(output, /^flying$/m);
+  assert.match(output, /^metadata bird: flying$/m);
+});

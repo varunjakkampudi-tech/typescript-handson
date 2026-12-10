@@ -4,9 +4,10 @@
 interface Fish { swim(): void; }
 interface Bird { fly(): void; }
 
+// Check the method itself, not only whether a property is present.
 // A user-defined type guard — the `pet is Fish` return type tells TS how to narrow afterward.
 function isFish(pet: Fish | Bird): pet is Fish {
-  return (pet as Fish).swim !== undefined;
+  return "swim" in pet && typeof pet.swim === "function";
 }
 
 function move(pet: Fish | Bird) {
@@ -18,6 +19,9 @@ function move(pet: Fish | Bird) {
 }
 move({ swim: () => console.log("swimming") });
 move({ fly: () => console.log("flying") });
+// Structural types allow a Bird to carry unrelated metadata with the same property name.
+const birdWithMetadata = { fly: () => console.log("metadata bird: flying"), swim: "not a method" };
+move(birdWithMetadata);
 
 // Type assertion (`as`) — YOU are telling the compiler the type, overriding its own inference.
 // It does NOT perform any runtime check or conversion — use only when you know more than TS does.
