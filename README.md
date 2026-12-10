@@ -13,7 +13,7 @@ npm run typecheck
 npm test
 ```
 
-The classes example prints a shape area and an account balance. The runner executes a single example through `tsx`; it does not type-check the project. Run `npm run typecheck` separately to check all examples with [the project compiler settings](tsconfig.json). `npm test` runs every topic through the same runner and checks representative output so runtime regressions are caught too. CI verifies Node.js 22 and 24 on Windows and Linux.
+The classes example prints a shape area and an account balance. The runner executes a single example through `tsx`; it does not type-check the project. Run `npm run typecheck` separately to check all examples with [the project compiler settings](tsconfig.json). `npm test` runs every topic through the same runner and checks representative output so runtime regressions are caught too. CI verifies Node.js 22 and 24 on Windows and Linux. Follow [types at runtime](docs/types-at-runtime.md) to compare a tested runtime guard, erased assertions, and the compile-only declaration example.
 
 ## Topics
 
