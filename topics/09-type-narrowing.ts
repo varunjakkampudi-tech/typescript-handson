@@ -33,11 +33,17 @@ function describeUser(u: Admin | Guest) {
 describeUser({ role: "admin", permissions: ["read", "write"] });
 describeUser({ role: "guest" });
 
-// Truthiness narrowing — filters out null/undefined
+// A truthiness check would reject both undefined and the empty string.
+// Match the actual contract: undefined means missing, but "" has a valid length of 0.
 function printLength(value?: string) {
-  if (value) console.log("length:", value.length); // narrowed to `string` (not undefined)
-  else console.log("no value provided");
+  if (value === undefined) {
+    console.log("no value provided");
+    return;
+  }
+  console.log("length:", value.length); // narrowed to string, including ""
 }
-printLength("hi"); printLength(undefined);
+printLength("hi");
+printLength("");
+printLength(undefined);
 
 export {}; // makes this file a module, so its declarations don't leak into other topic files

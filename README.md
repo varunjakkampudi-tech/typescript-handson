@@ -27,7 +27,7 @@ The classes example prints a shape area and an account balance. The runner execu
 | 06 | `classes.ts` | Access modifiers, abstract classes, parameter properties |
 | 07 | `generics.ts` | Generic functions/classes, constraints |
 | 08 | `union-intersection.ts` | `\|` unions, `&` intersections, discriminated unions |
-| 09 | `type-narrowing.ts` | `typeof`, `instanceof`, `in`, truthiness narrowing |
+| 09 | `type-narrowing.ts` | `typeof`, `instanceof`, `in`, presence vs. truthiness |
 | 10 | `utility-types.ts` | `Partial`, `Pick`, `Omit`, `Record`, `Readonly`, `ReturnType` |
 | 11 | `mapped-conditional-types.ts` | Building types from types, `infer` |
 | 12 | `modules.ts` + `modules-lib.ts` + `modules-types.ts` | import/export, `import type` |
