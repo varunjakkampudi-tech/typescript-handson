@@ -100,3 +100,11 @@ test("the string presence check preserves an empty string", () => {
   );
   assert.deepEqual(lengths, ["length: 2", "length: 0", "no value provided"]);
 });
+
+// Readonly is a TypeScript view; changing an alias is visible at runtime.
+test("utility types distinguish a readonly view from a shallow frozen object", () => {
+  const output = runExample("10-utility-types.ts");
+  assert.match(output, /^Readonly view: Updated by alias dark$/m);
+  assert.match(output, /^Readonly view frozen at runtime: false$/m);
+  assert.match(output, /^Frozen copy: false Updated by alias dark$/m);
+});
