@@ -32,14 +32,30 @@ const rolePermissions: Record<"admin" | "editor" | "guest", string[]> = {
   guest: ["read"],
 };
 
-// Readonly<T> — makes every property immutable
-const frozenUser: Readonly<User> = { id: 1, name: "Aria", email: "a@x.com" };
-// frozenUser.name = "New"; // Error: Cannot assign to 'name' because it is a read-only property
+// Readonly<T> blocks top-level reassignment through the typed view, not at runtime.
+// https://www.typescriptlang.org/docs/handbook/2/objects.html#readonly-properties
+const mutableUser = { ...completeUser, preferences: { theme: "light" } };
+const readonlyUser: Readonly<typeof mutableUser> = mutableUser;
+function checkReadonlyAtCompileTime() {
+  // @ts-expect-error A top-level assignment through this view must be rejected.
+  readonlyUser.name = "New Name";
+}
+// The function above is intentionally uncalled. Both variables refer to one object.
+mutableUser.name = "Updated by alias";
+readonlyUser.preferences.theme = "dark"; // Readonly<T> is shallow.
+console.log("Readonly view:", readonlyUser.name, readonlyUser.preferences.theme);
+console.log("Readonly view frozen at runtime:", Object.isFrozen(readonlyUser));
+
+// Use a separate runtime mechanism when the object itself must be frozen.
+const frozenUser = Object.freeze({ ...mutableUser, preferences: { theme: "light" } });
+const topLevelWrite = Reflect.set(frozenUser, "name", "Ignored");
+frozenUser.preferences.theme = "dark"; // Object.freeze is also shallow.
+console.log("Frozen copy:", topLevelWrite, frozenUser.name, frozenUser.preferences.theme);
 
 // ReturnType<T> — extracts a function's return type, without writing it twice
 function createUser() { return { id: 1, name: "Aria" }; }
 type CreatedUser = ReturnType<typeof createUser>; // { id: number; name: string }
 
-console.log({ preview, noEmail, rolePermissions, frozenUser, completeUser });
+console.log({ preview, noEmail, rolePermissions, readonlyUser, completeUser });
 
 export {}; // makes this file a module, so its declarations don't leak into other topic files
