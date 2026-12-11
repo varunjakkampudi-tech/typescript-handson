@@ -92,3 +92,11 @@ test("the Fish predicate rejects a non-callable swim property", () => {
   assert.match(output, /^flying$/m);
   assert.match(output, /^metadata bird: flying$/m);
 });
+
+test("the string presence check preserves an empty string", () => {
+  const output = runExample("09-type-narrowing.ts");
+  const lengths = output.split(/\r?\n/).filter((line) =>
+    line.startsWith("length:") || line === "no value provided",
+  );
+  assert.deepEqual(lengths, ["length: 2", "length: 0", "no value provided"]);
+});
