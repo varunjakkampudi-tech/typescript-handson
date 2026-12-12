@@ -1,4 +1,4 @@
-// 13 — Decorators: class/method decorators (experimentalDecorators, see tsconfig.json).
+// 13 — Legacy TypeScript class and method decorators (experimentalDecorators in tsconfig.json).
 // Run: npm run run topics/13-decorators.ts
 
 // A class decorator receives the constructor and can extend/replace it.
@@ -28,12 +28,17 @@ class Greeter {
   }
 }
 
-const greeter: any = new Greeter("Aria");
+const greeter = new Greeter("Aria");
 console.log(greeter.greet("Hi"));
+// The replacement constructor adds a property at runtime; the class type does not
+// automatically include it. Narrow the actual instance before reading it.
+if (!("createdAt" in greeter) || typeof greeter.createdAt !== "string") {
+  throw new Error("The class decorator must add a timestamp");
+}
 console.log("decorator-added field:", greeter.createdAt);
 
 console.log(`
-Decorators are the foundation of frameworks like Angular (@Component, @Injectable)
-and NestJS (@Controller, @Get). They're being standardized in modern JS (Stage 3),
-so this syntax will eventually work without a compiler flag.
+This example uses the legacy target/key/descriptor method signature.
+TypeScript also supports standard decorators with a value/context signature.
+Dropping experimentalDecorators does not migrate this example.
 `);

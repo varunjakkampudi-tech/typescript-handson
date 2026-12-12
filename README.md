@@ -31,9 +31,25 @@ The classes example prints a shape area and an account balance. The runner execu
 | 10 | `utility-types.ts` | `Partial`, `Pick`, `Omit`, `Record`, `Readonly`, `ReturnType` |
 | 11 | `mapped-conditional-types.ts` | Building types from types, `infer` |
 | 12 | `modules.ts` + `modules-lib.ts` + `modules-types.ts` | import/export, `import type` |
-| 13 | `decorators.ts` | Class & method decorators |
+| 13 | `decorators.ts` | Legacy TypeScript class and method decorators; [compare with the standard model](#decorator-models) |
 | 14 | `type-guards-assertions.ts` | Custom `is` guards vs `as`/`!` assertions |
 | 15 | `declaration-files.ts` + `untyped-math-lib.d.ts` | Compile-time contract for a fictional untyped JS package (no runtime dependency) |
 
 Every file is its own ES module (`export {}` where needed) so identically-named
 examples across files (e.g. multiple `Shape`/`User` types) don't collide.
+
+
+## Decorator models
+
+[Topic 13](topics/13-decorators.ts) opts in to the legacy model via
+`experimentalDecorators`. It logs a method call and returns its original
+result. The class decorator replaces the constructor with a subclass that adds
+a timestamp at runtime. TypeScript does not automatically add that property to
+the declared class type, so the example checks it on the instance before use.
+
+TypeScript 5.0 also supports the standard model without that flag. A standard
+method decorator receives the method value and a context object, unlike the
+legacy target/key/descriptor signature. Switching modes requires rewriting the
+decorators, not just deleting a flag. The standard model is incompatible with
+`emitDecoratorMetadata` and does not support parameter decorators. See the
+[TypeScript 5.0 release notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html#differences-with-experimental-legacy-decorators).

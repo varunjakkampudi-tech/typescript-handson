@@ -86,6 +86,14 @@ test("the declaration example runs without loading the fictional package", () =>
   assert.match(output, /no runtime code/);
 });
 
+test("legacy decorators preserve the method result and add an instance timestamp", () => {
+  const output = runExample("13-decorators.ts");
+  assert.match(output, /^\[LogMethod\] calling greet\("Hi"\)$/m);
+  assert.match(output, /^Hi, Aria!$/m);
+  assert.match(output, /^decorator-added field: \d{4}-\d{2}-\d{2}T[0-9:.]+Z$/m);
+  assert.match(output, /legacy target\/key\/descriptor method signature/);
+});
+
 test("the Fish predicate rejects a non-callable swim property", () => {
   const output = runExample("14-type-guards-assertions.ts");
   assert.match(output, /^swimming$/m);
