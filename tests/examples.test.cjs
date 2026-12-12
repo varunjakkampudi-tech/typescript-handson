@@ -61,6 +61,12 @@ test("classes example calculates circle area and account balance", () => {
   assert.match(output, /balance: 100/);
 });
 
+test("the classes lesson distinguishes compile-time private from a runtime private field", () => {
+  const output = runExample("06-classes.ts");
+  assert.match(output, /^TypeScript private radius is an own property: true$/m);
+  assert.match(output, /^JavaScript private balance is an own property: false$/m);
+});
+
 test("generic and discriminated-union examples preserve their results", () => {
   assert.match(runExample("07-generics.ts"), /Aria 25/);
   assert.match(runExample("08-union-intersection.ts"), /circle area: 12\.57/);
