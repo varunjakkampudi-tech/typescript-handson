@@ -10,7 +10,8 @@ abstract class Shape {
 }
 
 class Circle extends Shape {
-  // "parameter properties" — `private readonly radius` declares AND assigns the field in one line
+  // This parameter property declares and assigns radius in one line.
+  // TypeScript checks private and readonly access; the emitted field is still an ordinary property.
   constructor(private readonly radius: number) {
     super();
   }
@@ -20,9 +21,9 @@ class Circle extends Shape {
 }
 
 class BankAccount {
-  private balance: number = 0;      // only accessible inside this class
-  protected owner: string;           // accessible in this class + subclasses
-  public readonly accountId: string; // accessible anywhere, settable once
+  #balance = 0;                      // JavaScript private field: not an ordinary property
+  protected owner: string;           // TypeScript checks access in this class and subclasses
+  public readonly accountId: string; // TypeScript disallows ordinary reassignment
 
   constructor(owner: string, accountId: string) {
     this.owner = owner;
@@ -30,11 +31,11 @@ class BankAccount {
   }
 
   deposit(amount: number): void {
-    this.balance += amount;
+    this.#balance += amount;
   }
 
   getBalance(): number {
-    return this.balance;
+    return this.#balance;
   }
 }
 
@@ -44,6 +45,16 @@ console.log(circle.describe());
 const account = new BankAccount("Aria", "ACC-001");
 account.deposit(100);
 console.log("balance:", account.getBalance());
-// account.balance; // Error: 'balance' is private and only accessible within class 'BankAccount'
+// Property presence demonstrates the output shape without exposing any values.
+const own = (object: object, key: string): boolean =>
+  Object.prototype.hasOwnProperty.call(object, key);
+console.log("TypeScript private radius is an own property:", own(circle, "radius"));
+console.log("JavaScript private balance is an own property:", own(account, "balance") || own(account, "#balance"));
+
+// Compile-only check: never call this function; the example above is the runtime demonstration.
+function checkPrivateModifier(shape: Circle): void {
+  // @ts-expect-error TypeScript rejects ordinary dot access to this private member.
+  void shape.radius;
+}
 
 export {}; // makes this file a module, so its declarations don't leak into other topic files
