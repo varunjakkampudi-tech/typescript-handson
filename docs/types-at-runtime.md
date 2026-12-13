@@ -31,6 +31,19 @@ shape before passing it to a function that expects the union. The `as` and
 `!` examples in this file influence TypeScript's checks; neither adds
 runtime validation nor converts a value.
 
+The same topic assigns a parsed JSON value to `unknown` and checks it
+before narrowing to a discriminated retry configuration. Mode `off`
+needs no count. Mode `limited` needs an integer from 1 to 5; a numeric
+string, a fraction, and an out-of-range number are rejected. The guard
+also rejects `null` and arrays. Syntax errors in malformed JSON occur
+before this guard and should be handled at the parse boundary. This
+example validates already-decoded JSON data, not arbitrary JavaScript
+objects with custom getters or proxies.
+
+A type predicate influences compiler narrowing; TypeScript does not
+verify that its implementation actually enforces the claimed shape. See
+the [TypeScript narrowing handbook](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates).
+
 ## Compare to an ambient declaration
 
 [Topic 15](../topics/15-declaration-files.ts) uses a type query against the
