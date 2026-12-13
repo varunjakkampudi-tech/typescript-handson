@@ -29,11 +29,19 @@ The classes example prints a shape area and an account balance. It also contrast
 | 08 | `union-intersection.ts` | `\|` unions, `&` intersections, discriminated unions |
 | 09 | `type-narrowing.ts` | `typeof`, `instanceof`, `in`, presence vs. truthiness |
 | 10 | `utility-types.ts` | `Partial`, `Pick`, `Omit`, `Record`, `Readonly`, `ReturnType` |
-| 11 | `mapped-conditional-types.ts` | Building types from types, `infer` |
+| 11 | `mapped-conditional-types.ts` | Mapped keys, one-layer `infer` vs. `Awaited`, and distributive unions |
 | 12 | `modules.ts` + `modules-lib.ts` + `modules-types.ts` | import/export, `import type` |
 | 13 | `decorators.ts` | Legacy TypeScript class and method decorators; [compare with the standard model](#decorator-models) |
 | 14 | `type-guards-assertions.ts` | Custom `is` guards vs `as`/`!` assertions |
 | 15 | `declaration-files.ts` + `untyped-math-lib.d.ts` | Compile-time contract for a fictional untyped JS package (no runtime dependency) |
+
+Use [the conditional types lesson](topics/11-mapped-conditional-types.ts) to
+compare **a batch of one row type** with **a batch that can mix row types**.
+Run `npm run typecheck`: the compiler verifies the negative assignment and the
+`never` case. This distinguishes [distributed conditional types](https://www.typescriptlang.org/docs/handbook/2/conditional-types.html#distributive-conditional-types)
+from whole-union checks. For recursive promise unwrapping, use the standard
+[`Awaited<T>` utility](https://www.typescriptlang.org/docs/handbook/utility-types.html#awaitedtype).
+
 
 Every file is its own ES module (`export {}` where needed) so identically-named
 examples across files (e.g. multiple `Shape`/`User` types) don't collide.
