@@ -23,7 +23,7 @@ The classes example prints a shape area and an account balance. It also contrast
 | 02 | `interfaces.ts` | Object shapes, optional/readonly, extends, implements |
 | 03 | `type-aliases.ts` | Naming types, unions, function types, interface vs type |
 | 04 | `enums.ts` | Numeric/string/const enums vs literal unions |
-| 05 | `functions.ts` | Optional/default/rest params, overloads |
+| 05 | [`05-functions.ts`](topics/05-functions.ts) | Optional/default/rest params, narrow and union-typed overload calls |
 | 06 | `classes.ts` | Access modifiers, abstract classes, parameter properties |
 | 07 | `generics.ts` | Generic functions/classes, constraints |
 | 08 | `union-intersection.ts` | `\|` unions, `&` intersections, discriminated unions |
@@ -34,6 +34,12 @@ The classes example prints a shape area and an account balance. It also contrast
 | 13 | `decorators.ts` | Legacy TypeScript class and method decorators; [compare with the standard model](#decorator-models) |
 | 14 | `type-guards-assertions.ts` | Custom `is` guards vs `as`/`!` assertions |
 | 15 | `declaration-files.ts` + `untyped-math-lib.d.ts` | Compile-time contract for a fictional untyped JS package (no runtime dependency) |
+
+In [the functions lesson](topics/05-functions.ts), the public union overload
+accepts a caller that cannot narrow its input; the two earlier overloads retain
+precise returns for known strings and numbers. Run `npm run typecheck` to
+check both caller forms, and see the [TypeScript overload handbook](https://www.typescriptlang.org/docs/handbook/2/functions.html#overload-signatures-and-the-implementation-signature)
+for why the implementation signature alone does not expose an overload.
 
 Use [the conditional types lesson](topics/11-mapped-conditional-types.ts) to
 compare **a batch of one row type** with **a batch that can mix row types**.

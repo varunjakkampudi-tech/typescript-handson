@@ -42,6 +42,14 @@ test("functions example demonstrates the documented results", () => {
   assert.match(output, /hi 42/);
 });
 
+test("the overload example handles both runtime branches for a union input", () => {
+  const output = runExample("05-functions.ts");
+  assert.deepEqual(output.split(/\r?\n/).filter((line) => line.startsWith("union input:")), [
+    "union input: string draft",
+    "union input: number 24",
+  ]);
+});
+
 test("the HTTP status example marks only the shown 2xx statuses successful", () => {
   const output = runExample("04-enums.ts");
   const statuses = output.split(/\r?\n/).filter((line) => line.startsWith("const enum: "));
