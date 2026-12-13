@@ -22,11 +22,26 @@ function sum(...nums: number[]): number {
 // giving precise return types based on the input type.
 function parseValue(value: string): string;
 function parseValue(value: number): number;
+// A union-typed caller cannot choose either narrower signature. Expose the
+// union overload last so callers with a known input still get a precise type.
+// The implementation signature itself is not visible to callers.
+function parseValue(value: string | number): string | number;
 function parseValue(value: string | number): string | number {
   return typeof value === "string" ? value.trim() : value * 2;
 }
 
 console.log(add(2, 3), greet("Aria"), describe("Aria", "Dr."), sum(1, 2, 3, 4));
-console.log(parseValue("  hi  "), parseValue(21)); // "hi", 42 — each call is typed precisely
+function parseUncertainInput(value: string | number): string | number {
+  return parseValue(value);
+}
+
+const parsedText: string = parseValue("  hi  ");
+const parsedNumber: number = parseValue(21);
+console.log(parsedText, parsedNumber); // "hi", 42 — each call is typed precisely
+
+for (const value of ["  draft  ", 12]) {
+  const parsed = parseUncertainInput(value);
+  console.log("union input:", typeof parsed, parsed);
+}
 
 export {}; // makes this file a module, so its declarations don't leak into other topic files
