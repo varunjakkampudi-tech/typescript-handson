@@ -122,3 +122,17 @@ test("utility types distinguish a readonly view from a shallow frozen object", (
   assert.match(output, /^Readonly view frozen at runtime: false$/m);
   assert.match(output, /^Frozen copy: false Updated by alias dark$/m);
 });
+
+test("the JSON boundary validates unknown values before narrowing", () => {
+  const output = runExample("14-type-guards-assertions.ts");
+  const results = output.split(/\r?\n/).filter((line) => line.startsWith("retry config:"));
+  assert.deepEqual(results, [
+    "retry config: off",
+    "retry config: 2 attempts",
+    "retry config: invalid",
+    "retry config: invalid",
+    "retry config: invalid",
+    "retry config: invalid",
+    "retry config: invalid",
+  ]);
+});

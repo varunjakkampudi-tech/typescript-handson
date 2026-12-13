@@ -23,6 +23,40 @@ move({ fly: () => console.log("flying") });
 const birdWithMetadata = { fly: () => console.log("metadata bird: flying"), swim: "not a method" };
 move(birdWithMetadata);
 
+// A predicate over Fish | Bird is not a parser for unknown input.
+type RetryConfig =
+  | { mode: "off" }
+  | { mode: "limited"; maxAttempts: number };
+
+function isRetryConfig(value: unknown): value is RetryConfig {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  if (!("mode" in value)) return false;
+  if (value.mode === "off") return true;
+  if (value.mode !== "limited" || !("maxAttempts" in value)) return false;
+  const attempts = value.maxAttempts;
+  // The numeric bounds are this example's product contract, not a TypeScript rule.
+  return typeof attempts === "number" && Number.isInteger(attempts)
+    && attempts >= 1 && attempts <= 5;
+}
+
+function describeRetryConfig(value: unknown) {
+  if (!isRetryConfig(value)) return "invalid";
+  return value.mode === "off" ? "off" : `${value.maxAttempts} attempts`;
+}
+
+for (const text of [
+  '{"mode":"off"}',
+  '{"mode":"limited","maxAttempts":2}',
+  'null',
+  '[]',
+  '{"mode":"limited","maxAttempts":"2"}',
+  '{"mode":"limited","maxAttempts":6}',
+  '{"mode":"limited","maxAttempts":1.5}',
+]) {
+  const decoded: unknown = JSON.parse(text);
+  console.log("retry config:", describeRetryConfig(decoded));
+}
+
 // Type assertion (`as`) — YOU are telling the compiler the type, overriding its own inference.
 // It does NOT perform any runtime check or conversion — use only when you know more than TS does.
 const someValue: unknown = "this is a string";
@@ -36,7 +70,7 @@ const found = findUser(1)!; // asserting it's NOT undefined — dangerous if wro
 console.log("non-null assertion result:", found.name);
 
 console.log(`
-Rule of thumb: prefer type GUARDS (runtime-checked, safe) over type ASSERTIONS
+Rule of thumb: prefer guards that actually check the expected shape over assertions
 ("as", "!") wherever possible — assertions can lie to the compiler and crash at runtime.
 `);
 console.log("stringLength via assertion:", stringLength);
