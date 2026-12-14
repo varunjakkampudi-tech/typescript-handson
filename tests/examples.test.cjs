@@ -137,6 +137,7 @@ test("the JSON boundary validates unknown values before narrowing", () => {
   assert.deepEqual(results, [
     "retry config: off",
     "retry config: 2 attempts",
+    "retry config: malformed JSON",
     "retry config: invalid",
     "retry config: invalid",
     "retry config: invalid",

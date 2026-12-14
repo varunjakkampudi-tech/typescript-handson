@@ -44,17 +44,30 @@ function describeRetryConfig(value: unknown) {
   return value.mode === "off" ? "off" : `${value.maxAttempts} attempts`;
 }
 
+// Decode syntax before checking the application shape. Keep the catch scoped
+// to parsing so bugs in the shape validator are not reported as malformed JSON.
+function describeRetryConfigJson(text: string) {
+  let decoded: unknown;
+  try {
+    decoded = JSON.parse(text);
+  } catch (error) {
+    if (error instanceof SyntaxError) return "malformed JSON";
+    throw error;
+  }
+  return describeRetryConfig(decoded);
+}
+
 for (const text of [
   '{"mode":"off"}',
   '{"mode":"limited","maxAttempts":2}',
+  '{"mode":',
   'null',
   '[]',
   '{"mode":"limited","maxAttempts":"2"}',
   '{"mode":"limited","maxAttempts":6}',
   '{"mode":"limited","maxAttempts":1.5}',
 ]) {
-  const decoded: unknown = JSON.parse(text);
-  console.log("retry config:", describeRetryConfig(decoded));
+  console.log("retry config:", describeRetryConfigJson(text));
 }
 
 // Type assertion (`as`) — YOU are telling the compiler the type, overriding its own inference.
