@@ -30,8 +30,16 @@ class BankAccount {
     this.accountId = accountId;
   }
 
+  // This teaching example stores positive integer minor units, not decimal money.
   deposit(amount: number): void {
-    this.#balance += amount;
+    if (!Number.isSafeInteger(amount) || amount <= 0) {
+      throw new RangeError("Deposit must be a positive safe integer");
+    }
+    const nextBalance = this.#balance + amount;
+    if (!Number.isSafeInteger(nextBalance)) {
+      throw new RangeError("Deposit exceeds the safe balance range");
+    }
+    this.#balance = nextBalance;
   }
 
   getBalance(): number {
@@ -45,6 +53,27 @@ console.log(circle.describe());
 const account = new BankAccount("Aria", "ACC-001");
 account.deposit(100);
 console.log("balance:", account.getBalance());
+
+function rejectsDeposit(target: BankAccount, amount: number): boolean {
+  try {
+    target.deposit(amount);
+    return false;
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    return true;
+  }
+}
+
+const rejected = [0, -1, 0.5, NaN, Infinity].filter((amount) =>
+  rejectsDeposit(account, amount),
+);
+console.log("invalid deposits rejected:", rejected.length);
+console.log("balance after rejections:", account.getBalance());
+
+const maximumAccount = new BankAccount("Practice", "ACC-002");
+maximumAccount.deposit(Number.MAX_SAFE_INTEGER);
+console.log("overflow deposit rejected:", rejectsDeposit(maximumAccount, 1));
+console.log("balance after overflow:", maximumAccount.getBalance());
 // Property presence demonstrates the output shape without exposing any values.
 const own = (object: object, key: string): boolean =>
   Object.prototype.hasOwnProperty.call(object, key);
