@@ -153,3 +153,9 @@ test("the class deposit keeps state intact after invalid or overflowing credits"
   assert.match(output, /^overflow deposit rejected: true$/m);
   assert.match(output, /^balance after overflow: 9007199254740991$/m);
 });
+
+test("decorator logging does not block calls with non-JSON arguments", () => {
+  const output = runExample("13-decorators.ts");
+  assert.match(output, /^\[LogMethod\] calling echo\(\[unserializable\], \[unserializable\]\)$/m);
+  assert.match(output, /^echo preserved arguments: true true$/m);
+});
