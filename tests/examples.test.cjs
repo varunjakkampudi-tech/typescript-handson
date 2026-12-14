@@ -145,3 +145,11 @@ test("the JSON boundary validates unknown values before narrowing", () => {
     "retry config: invalid",
   ]);
 });
+
+test("the class deposit keeps state intact after invalid or overflowing credits", () => {
+  const output = runExample("06-classes.ts");
+  assert.match(output, /^invalid deposits rejected: 5$/m);
+  assert.match(output, /^balance after rejections: 100$/m);
+  assert.match(output, /^overflow deposit rejected: true$/m);
+  assert.match(output, /^balance after overflow: 9007199254740991$/m);
+});
